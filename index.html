@@ -110,51 +110,50 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">Tratamentos</p>
-            <h2>Cuidado para cada momento.</h2>
+            <h2>Um cuidado para cada momento.</h2>
           </div>
           <div class="treatment-controls" aria-label="Filtrar tratamentos">
-            <button class="filter-button active" type="button" data-filter="todos">Todos</button>
-            <button class="filter-button" type="button" data-filter="facial">Facial</button>
-            <button class="filter-button" type="button" data-filter="corporal">Corporal</button>
+            <button class="filter-button active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+            <button class="filter-button" type="button" data-filter="facial" aria-pressed="false">Facial</button>
+            <button class="filter-button" type="button" data-filter="corporal" aria-pressed="false">Corporal</button>
           </div>
         </div>
 
-        <div class="treatment-grid">
-          <article class="treatment-card reveal" data-category="facial">
-            <div class="treatment-image">
-              <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=85" alt="Limpeza de pele facial">
-              <span>Facial</span>
+        <div class="treatment-showcase reveal">
+          <div class="treatment-spotlight">
+            <div class="spotlight-image-wrap">
+              <img class="spotlight-image" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85" alt="Limpeza de pele facial">
+              <span class="spotlight-category">Facial</span>
+              <span class="spotlight-index" aria-hidden="true">01 <i></i> 03</span>
+              <span class="spotlight-caption">Um ritual de renovação</span>
             </div>
-            <div class="treatment-content">
-              <h3>Limpeza de pele</h3>
-              <p>Purificação profunda e cuidado com a saúde e o equilíbrio da pele.</p>
-              <button class="card-link" type="button" data-service="Limpeza de pele">Agendar este serviço <span aria-hidden="true">→</span></button>
+            <div class="spotlight-copy">
+              <span class="spotlight-ornament" aria-hidden="true"></span>
+              <p class="eyebrow">Um momento só seu</p>
+              <h3 class="spotlight-title">Limpeza de pele</h3>
+              <p class="spotlight-description">Purificação profunda e cuidado com a saúde e o equilíbrio da pele.</p>
+              <p class="spotlight-duration"><span aria-hidden="true">◷</span> <span class="duration-value">60 min</span> <i></i> Avaliação personalizada</p>
+              <button class="btn btn-primary spotlight-booking" type="button" data-service="Limpeza de pele">Agendar este cuidado <span aria-hidden="true">→</span></button>
             </div>
-          </article>
+          </div>
 
-          <article class="treatment-card reveal" data-category="facial">
-            <div class="treatment-image">
-              <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85" alt="Tratamento de rejuvenescimento facial">
-              <span>Facial</span>
-            </div>
-            <div class="treatment-content">
-              <h3>Rejuvenescimento</h3>
-              <p>Protocolos personalizados para suavizar sinais e devolver luminosidade.</p>
-              <button class="card-link" type="button" data-service="Rejuvenescimento">Agendar este serviço <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
-
-          <article class="treatment-card reveal" data-category="corporal">
-            <div class="treatment-image">
-              <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85" alt="Tratamento corporal relaxante">
-              <span>Corporal</span>
-            </div>
-            <div class="treatment-content">
-              <h3>Harmonização corporal</h3>
-              <p>Técnicas de cuidado para contorno, firmeza e sensação de bem-estar.</p>
-              <button class="card-link" type="button" data-service="Harmonização corporal">Agendar este serviço <span aria-hidden="true">→</span></button>
-            </div>
-          </article>
+          <div class="treatment-selector" role="group" aria-label="Escolha um tratamento">
+            <button class="treatment-option active" type="button" aria-pressed="true" data-treatment="Limpeza de pele" data-category="facial" data-description="Purificação profunda e cuidado com a saúde e o equilíbrio da pele." data-duration="60 min" data-image="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85" data-alt="Limpeza de pele facial">
+              <span class="option-thumb"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=240&q=80" alt=""></span>
+              <span class="option-copy"><small>Facial · 60 min</small><strong>Limpeza de pele</strong></span>
+              <span class="option-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="treatment-option" type="button" aria-pressed="false" data-treatment="Rejuvenescimento" data-category="facial" data-description="Protocolos personalizados para suavizar sinais e devolver luminosidade." data-duration="90 min" data-image="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=85" data-alt="Tratamento de rejuvenescimento facial">
+              <span class="option-thumb"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=240&q=80" alt=""></span>
+              <span class="option-copy"><small>Facial · 90 min</small><strong>Rejuvenescimento</strong></span>
+              <span class="option-arrow" aria-hidden="true">↗</span>
+            </button>
+            <button class="treatment-option" type="button" aria-pressed="false" data-treatment="Harmonização corporal" data-category="corporal" data-description="Técnicas de cuidado para contorno, firmeza e sensação de bem-estar." data-duration="60 min" data-image="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=85" data-alt="Tratamento corporal relaxante">
+              <span class="option-thumb"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=240&q=80" alt=""></span>
+              <span class="option-copy"><small>Corporal · 60 min</small><strong>Harmonização corporal</strong></span>
+              <span class="option-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

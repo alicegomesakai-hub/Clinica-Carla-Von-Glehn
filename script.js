@@ -26,14 +26,55 @@ mobileMenu.querySelectorAll('a').forEach((link) => {
   });
 });
 
+const treatmentOptions = [...document.querySelectorAll('.treatment-option')];
+const treatmentShowcase = document.querySelector('.treatment-showcase');
+const spotlightImage = document.querySelector('.spotlight-image');
+const spotlightCategory = document.querySelector('.spotlight-category');
+const spotlightIndex = document.querySelector('.spotlight-index');
+const spotlightTitle = document.querySelector('.spotlight-title');
+const spotlightDescription = document.querySelector('.spotlight-description');
+const spotlightDuration = document.querySelector('.duration-value');
+const spotlightBooking = document.querySelector('.spotlight-booking');
+
+function selectTreatment(option) {
+  treatmentOptions.forEach((item) => {
+    const active = item === option;
+    item.classList.toggle('active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+
+  treatmentShowcase.classList.add('changing');
+  spotlightImage.src = option.dataset.image;
+  spotlightImage.alt = option.dataset.alt;
+  spotlightCategory.textContent = option.dataset.category === 'facial' ? 'Facial' : 'Corporal';
+  spotlightTitle.textContent = option.dataset.treatment;
+  spotlightDescription.textContent = option.dataset.description;
+  spotlightDuration.textContent = option.dataset.duration;
+  spotlightBooking.dataset.service = option.dataset.treatment;
+
+  const visibleOptions = treatmentOptions.filter((item) => !item.hidden);
+  const index = visibleOptions.indexOf(option) + 1;
+  spotlightIndex.innerHTML = `${String(index).padStart(2, '0')} <i></i> ${String(visibleOptions.length).padStart(2, '0')}`;
+  window.setTimeout(() => treatmentShowcase.classList.remove('changing'), 280);
+}
+
+treatmentOptions.forEach((option) => {
+  option.addEventListener('click', () => selectTreatment(option));
+});
+
 document.querySelectorAll('[data-filter]').forEach((button) => {
   button.addEventListener('click', () => {
-    document.querySelectorAll('[data-filter]').forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
-    const filter = button.dataset.filter;
-    document.querySelectorAll('.treatment-card').forEach((card) => {
-      card.classList.toggle('hidden', filter !== 'todos' && card.dataset.category !== filter);
+    document.querySelectorAll('[data-filter]').forEach((item) => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
     });
+    const filter = button.dataset.filter;
+    treatmentOptions.forEach((option) => {
+      option.hidden = filter !== 'todos' && option.dataset.category !== filter;
+    });
+    const activeOption = treatmentOptions.find((option) => option.classList.contains('active') && !option.hidden);
+    if (!activeOption) selectTreatment(treatmentOptions.find((option) => !option.hidden));
   });
 });
 
